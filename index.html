@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Crea una cuenta para empezar a usar Nombre de la app."
+    />
+    <title>Crear una cuenta | Nombre de la app</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="signup-page">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Nombre de la app, inicio">
+          Nombre de la app
+        </a>
+      </header>
+
+      <section class="signup" aria-labelledby="signup-title">
+        <h1 id="signup-title">Crea una cuenta</h1>
+        <p class="intro">Ingresa tu correo electrónico para registrarte en esta app</p>
+
+        <form class="signup-form" id="signup-form" src="/inicio.html">
+          <label class="visually-hidden" for="email">Correo electrónico</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="correoelectrónico@dominio.com"
+            autocomplete="email"
+            required
+          />
+          <button class="email-button" type="submit">
+            Registrarse con correo electrónico
+          </button>
+        </form>
+
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+
+        <div class="divider" aria-hidden="true">
+          <span>o continuar con</span>
+        </div>
+
+        <button class="google-button" id="google-button" type="button">
+          <svg
+            class="google-icon"
+            viewBox="0 0 18 18"
+            aria-hidden="true"
+          >
+            <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.27h2.92c1.7-1.56 2.68-3.86 2.68-6.63Z" />
+            <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.17l-2.92-2.27c-.8.54-1.82.87-3.04.87-2.34 0-4.33-1.58-5.04-3.71H.94v2.34A9 9 0 0 0 9 18Z" />
+            <path fill="#FBBC05" d="M3.96 10.72a5.4 5.4 0 0 1 0-3.44V4.94H.94a9 9 0 0 0 0 8.12l3.02-2.34Z" />
+            <path fill="#EA4335" d="M9 3.57c1.32 0 2.5.45 3.43 1.35l2.57-2.57A8.6 8.6 0 0 0 9 0a9 9 0 0 0-8.06 4.94l3.02 2.34C4.67 5.15 6.66 3.57 9 3.57Z" />
+          </svg>
+          <span>Google</span>
+        </button>
+
+        <p class="legal-copy">
+          Al hacer clic en Continuar aceptas nuestros<br />
+          <a href="#terminos">Términos de servicio</a>
+          <span aria-hidden="true"> y la </span>
+          <a href="#privacidad">Política de privacidad</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
