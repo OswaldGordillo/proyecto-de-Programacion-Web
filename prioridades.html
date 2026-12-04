@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Define entre 2 y 4 prioridades activas para tu semana."
+    />
+    <title>Prioridades | Tiempo con Propósito</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css?v=3" />
+    <script src="js/estado.js?v=3" defer></script>
+    <script src="js/ui.js?v=3" defer></script>
+    <script src="js/mascota.js?v=3" defer></script>
+    <script src="js/prioridades.js?v=3" defer></script>
+    <script src="js/app.js?v=3" defer></script>
+  </head>
+  <body data-pagina="prioridades">
+    <aside id="sidebar" class="barra-lateral" aria-label="Menú principal"></aside>
+
+    <section class="contenedor-principal">
+      <header class="encabezado-superior">
+        <section>
+          <h1>Prioridades</h1>
+          <p class="subtitulo">Propósito y prioridades semanales</p>
+        </section>
+        <p id="semana" class="semana">Semana actual</p>
+      </header>
+
+      <main id="contenido">
+        <section class="rejilla-dos">
+          <article class="tarjeta">
+            <h2 id="titulo-formulario-prioridad">Nueva prioridad</h2>
+            <p class="nota">
+              Define qué es realmente importante esta semana y cuánto tiempo le
+              vas a dedicar.
+            </p>
+            <form id="prioridad-form" class="formulario">
+              <input id="prioridad-id" type="hidden" value="" />
+              <div class="campo">
+                <label for="prioridad-nombre">Nombre de la prioridad</label>
+                <input
+                  id="prioridad-nombre"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Ej.: Terminar el proyecto web"
+                  required
+                />
+              </div>
+              <div class="campo">
+                <label for="prioridad-meta">Meta semanal en minutos</label>
+                <input
+                  id="prioridad-meta"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Ej.: 300"
+                  required
+                />
+                <p class="ayuda">300 minutos equivalen a 5 horas por semana.</p>
+              </div>
+              <div class="acciones">
+                <button id="btn-prioridad" class="btn btn-primario" type="submit">
+                  Agregar prioridad
+                </button>
+                <button
+                  id="cancelar-prioridad"
+                  class="btn btn-secundario oculto"
+                  type="button"
+                >
+                  Cancelar edición
+                </button>
+              </div>
+            </form>
+          </article>
+
+          <article class="tarjeta">
+            <h2>Reglas de la semana</h2>
+            <p class="nota">
+              Mantén entre 2 y 4 prioridades activas. El sistema bloquea la
+              quinta prioridad activa y evita bajar de dos.
+            </p>
+            <p>
+              <span id="contador-prioridades" class="etiqueta etiqueta-marca"
+                >0 de 4 activas</span
+              >
+            </p>
+            <p id="aviso-prioridades" class="mensaje-error oculto"></p>
+            <ul class="desglose">
+              <li><span>Mínimo de prioridades activas</span><strong>2</strong></li>
+              <li><span>Máximo de prioridades activas</span><strong>4</strong></li>
+              <li>
+                <span>Unidad de la meta</span><strong>minutos / semana</strong>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="tarjeta">
+          <h2>Tus prioridades</h2>
+          <p class="nota">
+            Puedes editar el nombre y la meta, activar o desactivar, o eliminar
+            una prioridad.
+          </p>
+          <div id="lista-prioridades" class="lista-prioridades"></div>
+        </section>
+      </main>
+    </section>
+
+    <div id="zona-alertas" class="zona-alertas" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compara los minutos planeados por prioridad con los minutos realmente ejecutados."
+    />
+    <title>Revisión | Tiempo con Propósito</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css?v=3" />
+    <script src="js/estado.js?v=3" defer></script>
+    <script src="js/ui.js?v=3" defer></script>
+    <script src="js/mascota.js?v=3" defer></script>
+    <script src="js/revision.js?v=3" defer></script>
+    <script src="js/app.js?v=3" defer></script>
+  </head>
+  <body data-pagina="revision">
+    <aside id="sidebar" class="barra-lateral" aria-label="Menú principal"></aside>
+
+    <section class="contenedor-principal">
+      <header class="encabezado-superior">
+        <section>
+          <h1>Revisión</h1>
+          <p class="subtitulo">Planeado frente a ejecutado</p>
+        </section>
+        <p id="semana" class="semana">Semana actual</p>
+      </header>
+
+      <main id="contenido">
+        <section class="banner">
+          <h2>Cierra la semana con evidencia</h2>
+          <p>
+            Compara la meta de minutos que asignaste a cada prioridad con el
+            tiempo que realmente registraste en tus actividades.
+          </p>
+        </section>
+
+        <section class="rejilla-kpis" aria-label="Resumen semanal">
+          <article class="kpi">
+            <h2 id="planeado-total">0 min</h2>
+            <p>Minutos planeados</p>
+          </article>
+          <article class="kpi">
+            <h2 id="ejecutado-total">0 min</h2>
+            <p>Minutos ejecutados</p>
+          </article>
+          <article class="kpi">
+            <h2 id="diferencia-total">0 min</h2>
+            <p>Diferencia</p>
+          </article>
+          <article class="kpi">
+            <h2 id="cumplimiento-total">0%</h2>
+            <p>Cumplimiento global</p>
+          </article>
+        </section>
+
+        <section class="tarjeta">
+          <h2>Comparativa por prioridad</h2>
+          <p class="nota">
+            El tiempo ejecutado se calcula sumando las actividades de la semana
+            actual asociadas a cada prioridad. Las actividades sin prioridad
+            aparecen al final.
+          </p>
+          <div class="tabla-envoltura">
+            <table class="tabla">
+              <caption class="visually-hidden">
+                Comparativa de tiempo planeado y ejecutado por prioridad
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Prioridad</th>
+                  <th scope="col">Planeado</th>
+                  <th scope="col">Ejecutado</th>
+                  <th scope="col">Diferencia</th>
+                  <th scope="col">Avance</th>
+                  <th scope="col">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-revision"></tbody>
+            </table>
+          </div>
+          <p id="revision-vacio" class="estado-vacio oculto">
+            Aún no hay prioridades ni actividades para comparar. Registra datos
+            en los módulos de Prioridades y Actividades.
+          </p>
+        </section>
+      </main>
+    </section>
+
+    <div id="zona-alertas" class="zona-alertas" aria-live="polite"></div>
+  </body>
+</html>

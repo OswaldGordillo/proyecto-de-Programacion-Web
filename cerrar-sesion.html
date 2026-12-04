@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Cierra la sesión de tu cuenta." />
+    <title>Cerrar sesión | Tiempo con Propósito</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css?v=3" />
+    <script src="js/estado.js?v=3" defer></script>
+    <script src="js/ui.js?v=3" defer></script>
+    <script src="js/mascota.js?v=3" defer></script>
+    <script src="js/app.js?v=3" defer></script>
+  </head>
+  <body data-pagina="cerrar">
+    <aside id="sidebar" class="barra-lateral" aria-label="Menú principal"></aside>
+
+    <section class="contenedor-principal">
+      <header class="encabezado-superior">
+        <section>
+          <h1>Cerrar sesión</h1>
+          <p class="subtitulo">Finaliza tu sesión de trabajo</p>
+        </section>
+      </header>
+
+      <main id="contenido">
+        <section class="tarjeta">
+          <h2>¿Quieres cerrar la sesión?</h2>
+          <p class="nota">
+            Al cerrar la sesión vuelves a la portada. Tus datos se conservan en
+            este navegador y los recuperas al entrar de nuevo con el mismo
+            correo.
+          </p>
+          <label class="casilla">
+            <input id="borrar-datos" type="checkbox" />
+            Borrar también todos los datos de esta cuenta (no se puede deshacer)
+          </label>
+          <div class="acciones">
+            <button id="confirmar-cierre" class="btn btn-peligro" type="button">
+              Sí, cerrar sesión
+            </button>
+            <button id="cancelar-cierre" class="btn btn-secundario" type="button">
+              Volver al inicio
+            </button>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div id="zona-alertas" class="zona-alertas" aria-live="polite"></div>
+  </body>
+</html>

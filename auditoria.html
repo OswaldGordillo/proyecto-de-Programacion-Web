@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Audita tu tiempo por categoría y clasifica cada actividad como mantener, reducir o eliminar."
+    />
+    <title>Auditoría | Tiempo con Propósito</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css?v=3" />
+    <script src="js/estado.js?v=3" defer></script>
+    <script src="js/ui.js?v=3" defer></script>
+    <script src="js/mascota.js?v=3" defer></script>
+    <script src="js/auditoria.js?v=3" defer></script>
+    <script src="js/app.js?v=3" defer></script>
+  </head>
+  <body data-pagina="auditoria">
+    <aside id="sidebar" class="barra-lateral" aria-label="Menú principal"></aside>
+
+    <section class="contenedor-principal">
+      <header class="encabezado-superior">
+        <section>
+          <h1>Auditoría</h1>
+          <p class="subtitulo">Distribución del tiempo y eliminación consciente</p>
+        </section>
+        <p id="semana" class="semana">Semana actual</p>
+      </header>
+
+      <main id="contenido">
+        <section class="banner">
+          <h2>Tu tiempo tiene valor</h2>
+          <p>
+            Observa en qué categorías se va tu semana y decide qué mantener, qué
+            reducir y qué eliminar. Reducir exige una nueva meta en minutos.
+          </p>
+        </section>
+
+        <section class="rejilla-kpis" aria-label="Indicadores de auditoría">
+          <article class="kpi">
+            <h2 id="auditoria-total">0 min</h2>
+            <p>Tiempo registrado en total</p>
+          </article>
+          <article class="kpi">
+            <h2 id="auditoria-ahorro">0 min</h2>
+            <p>Ahorro potencial semanal</p>
+          </article>
+          <article class="kpi">
+            <h2 id="auditoria-actividades">0</h2>
+            <p>Actividades registradas</p>
+          </article>
+        </section>
+
+        <section class="tarjeta">
+          <h2>Distribución por categoría</h2>
+          <p class="nota">
+            Porcentaje calculado sobre los minutos registrados en la semana actual.
+          </p>
+          <div id="resumen-categorias"></div>
+        </section>
+
+        <section class="tarjeta">
+          <h2>Clasificación consciente</h2>
+          <p class="nota">
+            Mantener conserva la actividad; Reducir habilita y exige una meta
+            menor que la duración actual; Eliminar la descarta de tu presupuesto.
+            Solo se consideran las actividades de la semana actual.
+          </p>
+          <div class="tabla-envoltura">
+            <table class="tabla">
+              <caption class="visually-hidden">
+                Clasificación de actividades de la semana
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Actividad</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Categoría</th>
+                  <th scope="col">Duración</th>
+                  <th scope="col">Clasificación</th>
+                  <th scope="col">Resultado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-auditoria"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <div id="zona-alertas" class="zona-alertas" aria-live="polite"></div>
+  </body>
+</html>

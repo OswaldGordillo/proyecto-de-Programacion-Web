@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Registra actividades, calcula su duración y detecta cruces de horario."
+    />
+    <title>Actividades | Tiempo con Propósito</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css?v=3" />
+    <script src="js/estado.js?v=3" defer></script>
+    <script src="js/ui.js?v=3" defer></script>
+    <script src="js/mascota.js?v=3" defer></script>
+    <script src="js/actividades.js?v=3" defer></script>
+    <script src="js/app.js?v=3" defer></script>
+  </head>
+  <body data-pagina="actividades">
+    <aside id="sidebar" class="barra-lateral" aria-label="Menú principal"></aside>
+
+    <section class="contenedor-principal">
+      <header class="encabezado-superior">
+        <section>
+          <h1>Actividades</h1>
+          <p class="subtitulo">Registro y planificador semanal</p>
+        </section>
+        <p id="semana" class="semana">Semana actual</p>
+      </header>
+
+      <main id="contenido">
+        <section class="tarjeta">
+          <h2 id="titulo-formulario-actividad">Registrar actividad</h2>
+          <p class="nota">
+            Todos los campos son obligatorios. La hora final debe ser posterior a
+            la inicial y no puede cruzarse con otra actividad del mismo día.
+          </p>
+
+          <form id="actividad-form" class="formulario">
+            <input id="actividad-id" type="hidden" value="" />
+            <div class="campos">
+              <div class="campo campo-ancho">
+                <label for="actividad-nombre">Nombre de la actividad</label>
+                <input
+                  id="actividad-nombre"
+                  type="text"
+                  maxlength="90"
+                  placeholder="Ej.: Desarrollar la pantalla de auditoría"
+                  required
+                />
+              </div>
+              <div class="campo">
+                <label for="actividad-fecha">Fecha</label>
+                <input id="actividad-fecha" type="date" required />
+              </div>
+              <div class="campo">
+                <label for="actividad-inicio">Hora inicial</label>
+                <input id="actividad-inicio" type="time" required />
+              </div>
+              <div class="campo">
+                <label for="actividad-fin">Hora final</label>
+                <input id="actividad-fin" type="time" required />
+              </div>
+              <div class="campo">
+                <label for="actividad-categoria">Categoría</label>
+                <select id="actividad-categoria" required></select>
+              </div>
+              <div class="campo">
+                <label for="actividad-prioridad">Prioridad asociada</label>
+                <select id="actividad-prioridad"></select>
+              </div>
+            </div>
+
+            <p id="duracion-calculada" class="ayuda"></p>
+            <p id="form-error" class="mensaje-error oculto" role="alert"></p>
+
+            <div class="acciones">
+              <button id="btn-actividad" class="btn btn-primario" type="submit">
+                Registrar actividad
+              </button>
+              <button
+                id="cancelar-actividad"
+                class="btn btn-secundario oculto"
+                type="button"
+              >
+                Cancelar edición
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="tarjeta">
+          <h2>Actividades registradas</h2>
+          <p class="nota">Filtra por nombre, categoría, prioridad o fecha.</p>
+
+          <div class="campos">
+            <div class="campo">
+              <label for="filtro-texto">Buscar por nombre</label>
+              <input
+                id="filtro-texto"
+                type="search"
+                placeholder="Escribe parte del nombre"
+              />
+            </div>
+            <div class="campo">
+              <label for="filtro-categoria">Categoría</label>
+              <select id="filtro-categoria"></select>
+            </div>
+            <div class="campo">
+              <label for="filtro-prioridad">Prioridad</label>
+              <select id="filtro-prioridad"></select>
+            </div>
+            <div class="campo">
+              <label for="filtro-fecha">Fecha exacta</label>
+              <input id="filtro-fecha" type="date" />
+            </div>
+          </div>
+
+          <div class="barra-herramientas">
+            <button id="limpiar-filtros" class="btn btn-secundario btn-sm" type="button">
+              Limpiar filtros
+            </button>
+            <span id="contador-actividades" class="item-detalle"></span>
+          </div>
+
+          <div id="lista-actividades"></div>
+        </section>
+      </main>
+    </section>
+
+    <div id="zona-alertas" class="zona-alertas" aria-live="polite"></div>
+  </body>
+</html>

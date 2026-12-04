@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Configura tu perfil, horas de sueño y compromisos fijos para calcular tu presupuesto diario."
+    />
+    <title>Configuración | Tiempo con Propósito</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css?v=3" />
+    <script src="js/estado.js?v=3" defer></script>
+    <script src="js/ui.js?v=3" defer></script>
+    <script src="js/mascota.js?v=3" defer></script>
+    <script src="js/presupuesto.js?v=3" defer></script>
+    <script src="js/app.js?v=3" defer></script>
+  </head>
+  <body data-pagina="configuracion">
+    <aside id="sidebar" class="barra-lateral" aria-label="Menú principal"></aside>
+
+    <section class="contenedor-principal">
+      <header class="encabezado-superior">
+        <section>
+          <h1>Configuración</h1>
+          <p class="subtitulo">Perfil y presupuesto diario</p>
+        </section>
+        <p id="semana" class="semana">Semana actual</p>
+      </header>
+
+      <main id="contenido">
+        <section class="rejilla-dos">
+          <article class="tarjeta">
+            <h2>Perfil</h2>
+            <p class="nota">
+              Tu nombre y tus horas de sueño alimentan el cálculo del tiempo
+              disponible.
+            </p>
+            <form id="perfil-form" class="formulario">
+              <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input
+                  id="nombre"
+                  name="nombre"
+                  type="text"
+                  maxlength="60"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <div class="campo">
+                <label for="sueno">Horas de sueño al día</label>
+                <input
+                  id="sueno"
+                  name="sueno"
+                  type="number"
+                  min="0"
+                  max="24"
+                  step="0.5"
+                  required
+                />
+                <p class="ayuda">Puedes usar medias horas, por ejemplo 7.5.</p>
+              </div>
+              <button class="btn btn-primario" type="submit">
+                Guardar perfil
+              </button>
+            </form>
+          </article>
+
+          <article class="tarjeta">
+            <h2>Presupuesto diario</h2>
+            <p class="presupuesto-total">
+              <strong id="presupuesto-total">1440</strong>
+              <span>minutos base</span>
+            </p>
+            <ul class="desglose">
+              <li>
+                <span>Sueño</span>
+                <strong id="presupuesto-sueno">0 min</strong>
+              </li>
+              <li>
+                <span>Compromisos fijos</span>
+                <strong id="presupuesto-compromisos">0 min</strong>
+              </li>
+              <li class="destacado">
+                <span>Tiempo disponible</span>
+                <strong id="presupuesto-disponible">0 min</strong>
+              </li>
+            </ul>
+            <p id="aviso-presupuesto" class="mensaje-error oculto"></p>
+            <p class="nota">
+              El saldo se recalcula en el DOM al agregar o eliminar compromisos.
+            </p>
+          </article>
+        </section>
+
+        <section class="tarjeta">
+          <h2>Compromisos fijos</h2>
+          <p class="nota">
+            Horas de trabajo, transporte, clases u otras actividades que ya
+            ocupan tu día. Se descuentan una vez al día.
+          </p>
+          <form id="compromiso-form" class="formulario-linea">
+            <div class="campo campo-crece">
+              <label for="compromiso-nombre">Nombre del compromiso</label>
+              <input
+                id="compromiso-nombre"
+                type="text"
+                maxlength="60"
+                placeholder="Ej.: Trabajo"
+                required
+              />
+            </div>
+            <div class="campo">
+              <label for="compromiso-minutos">Minutos al día</label>
+              <input
+                id="compromiso-minutos"
+                type="number"
+                min="1"
+                max="1440"
+                step="1"
+                placeholder="Ej.: 480"
+                required
+              />
+            </div>
+            <button class="btn btn-primario" type="submit">
+              Agregar compromiso
+            </button>
+          </form>
+          <ul id="lista-compromisos" class="lista-items"></ul>
+        </section>
+      </main>
+    </section>
+
+    <div id="zona-alertas" class="zona-alertas" aria-live="polite"></div>
+  </body>
+</html>

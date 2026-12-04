@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tablero de inicio con el presupuesto diario y el planificador semanal."
+    />
+    <title>Inicio | Tiempo con Propósito</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css?v=3" />
+    <script src="js/estado.js?v=3" defer></script>
+    <script src="js/ui.js?v=3" defer></script>
+    <script src="js/mascota.js?v=3" defer></script>
+    <script src="js/presupuesto.js?v=3" defer></script>
+    <script src="js/app.js?v=3" defer></script>
+  </head>
+  <body data-pagina="inicio">
+    <aside id="sidebar" class="barra-lateral" aria-label="Menú principal"></aside>
+
+    <section class="contenedor-principal">
+      <header class="encabezado-superior">
+        <section>
+          <h1>Bienvenido, <span data-nombre-usuario>Usuario</span></h1>
+          <p class="subtitulo">Organiza tu tiempo, alcanza tus metas</p>
+        </section>
+        <p id="semana" class="semana">Semana actual</p>
+      </header>
+
+      <main id="contenido">
+        <section class="banner">
+          <h2>Tu tiempo tiene valor</h2>
+          <p id="banner-disponible">Calculando tu presupuesto diario...</p>
+        </section>
+
+        <section id="mascota" class="tarjeta mascota" aria-label="Tu mascota"></section>
+
+        <section class="rejilla-kpis" aria-label="Indicadores principales">
+          <article class="kpi">
+            <h2 id="kpi-disponible">0 min</h2>
+            <p>Tiempo disponible hoy</p>
+          </article>
+          <article class="kpi">
+            <h2 id="kpi-prioridades">0 / 4</h2>
+            <p>Prioridades activas</p>
+          </article>
+          <article class="kpi">
+            <h2 id="kpi-actividades">0</h2>
+            <p>Actividades esta semana</p>
+          </article>
+          <article class="kpi">
+            <h2 id="kpi-minutos">0 min</h2>
+            <p>Minutos registrados</p>
+          </article>
+        </section>
+
+        <section class="rejilla-dos">
+          <article class="tarjeta">
+            <h2>Presupuesto diario</h2>
+            <p class="nota">La base de cálculo siempre es 1.440 minutos.</p>
+            <ul class="desglose">
+              <li>
+                <span>Total diario</span>
+                <strong id="desglose-total">1.440 min</strong>
+              </li>
+              <li>
+                <span>Sueño</span>
+                <strong id="desglose-sueno">0 min</strong>
+              </li>
+              <li>
+                <span>Compromisos fijos</span>
+                <strong id="desglose-compromisos">0 min</strong>
+              </li>
+              <li class="destacado">
+                <span>Tiempo disponible</span>
+                <strong id="desglose-disponible">0 min</strong>
+              </li>
+            </ul>
+          </article>
+
+          <article class="tarjeta">
+            <h2>Compromisos fijos</h2>
+            <p class="nota">Se descuentan del presupuesto todos los días.</p>
+            <ul id="resumen-compromisos" class="lista-items"></ul>
+          </article>
+        </section>
+
+        <section class="tarjeta">
+          <h2>Planificador semanal</h2>
+          <p class="nota">
+            Actividades registradas por día. Los cruces de horario se bloquean
+            desde el módulo de Actividades.
+          </p>
+          <div id="planificador" class="planificador"></div>
+        </section>
+      </main>
+    </section>
+
+    <div id="zona-alertas" class="zona-alertas" aria-live="polite"></div>
+  </body>
+</html>

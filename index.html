@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tiempo con Propósito: presupuesta, prioriza y audita tus 1.440 minutos diarios."
+    />
+    <title>Tiempo con Propósito | Gestión consciente del tiempo</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/estilos.css?v=3" />
+    <script src="js/estado.js?v=3" defer></script>
+    <script src="js/ui.js?v=3" defer></script>
+    <script src="js/app.js?v=3" defer></script>
+  </head>
+  <body class="pagina-acceso" data-pagina="acceso">
+    <main class="acceso">
+      <section class="acceso-texto">
+        <p class="acceso-marca">Tiempo con Propósito</p>
+        <h1>Administra tus <span>1.440 minutos</span> con intención.</h1>
+        <p class="acceso-intro">
+          Presupuesta tu día, define prioridades reales, audita en qué se va tu
+          tiempo y cierra la semana comparando lo planeado con lo ejecutado.
+        </p>
+        <ul class="acceso-lista">
+          <li>Calcula tu tiempo disponible descontando sueño y compromisos fijos.</li>
+          <li>Mantén entre 2 y 4 prioridades activas, sin dispersarte.</li>
+          <li>Detecta cruces de horario antes de programar una actividad.</li>
+          <li>Decide qué mantener, reducir o eliminar.</li>
+        </ul>
+      </section>
+
+      <section class="panel-acceso" aria-labelledby="acceso-titulo">
+        <h2 id="acceso-titulo">Crea tu espacio</h2>
+        <p>
+          Ingresa tu correo para comenzar. No se envía nada a un servidor: cada
+          correo tiene su propio espacio, guardado en este navegador.
+        </p>
+        <p id="estado-acceso" class="ayuda oculto"></p>
+        <div id="cuentas-guardadas" class="cuentas-guardadas oculto">
+          <p class="ayuda">Cuentas en este navegador:</p>
+          <div data-lista-cuentas></div>
+        </div>
+
+        <form id="acceso-form" class="formulario">
+          <div class="campo">
+            <label for="acceso-email">Correo electrónico</label>
+            <input
+              id="acceso-email"
+              type="email"
+              name="email"
+              placeholder="correo@dominio.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <button class="btn btn-primario" type="submit">
+            Entrar a mi tablero
+          </button>
+        </form>
+
+        <button class="btn-google" id="google-button" type="button">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path
+              fill="#4285F4"
+              d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.27h2.92c1.7-1.56 2.68-3.86 2.68-6.63Z"
+            />
+            <path
+              fill="#34A853"
+              d="M9 18c2.43 0 4.47-.8 5.96-2.17l-2.92-2.27c-.8.54-1.82.87-3.04.87-2.34 0-4.33-1.58-5.04-3.71H.94v2.34A9 9 0 0 0 9 18Z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M3.96 10.72a5.4 5.4 0 0 1 0-3.44V4.94H.94a9 9 0 0 0 0 8.12l3.02-2.34Z"
+            />
+            <path
+              fill="#EA4335"
+              d="M9 3.57c1.32 0 2.5.45 3.43 1.35l2.57-2.57A8.6 8.6 0 0 0 9 0a9 9 0 0 0-8.06 4.94l3.02 2.34C4.67 5.15 6.66 3.57 9 3.57Z"
+            />
+          </svg>
+          Continuar con Google (demo)
+        </button>
+
+
+      </section>
+    </main>
+
+    <div id="zona-alertas" class="zona-alertas" aria-live="polite"></div>
+  </body>
+</html>
